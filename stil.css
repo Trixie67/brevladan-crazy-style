@@ -1,0 +1,129 @@
+@font-face{font-family:"Hedvig Letters Serif";src:url(typsnitt/hedvig-letters-serif.woff2) format("woff2");font-display:swap}
+:root{
+  --himmel:#7295B3; --dimma:#CDE8CB; --mynta:#B1D5B9; --salvia:#91B394; --mossa:#72836F; --skog:#4B5049;
+  --mjölk:#F9F5EC; --lin:#E6E5E0; --sand:#D5D0C8; --sten:#A1A09A; --bark:#AA9B88; --bläck:#2B322D; --fel:#8A3324;
+  --rubrik:"Hedvig Letters Serif",Georgia,serif; --text:var(--rubrik); --grund:1.1875rem;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 var(--grund)/1.5 var(--text);color:var(--bläck);background:var(--mjölk);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--rubrik);font-weight:400;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem)}
+p{text-wrap:pretty}
+[hidden]{display:none!important}
+.bredd{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+.knapp{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.7rem 1.6rem;border:0;border-radius:.8rem;font:inherit;font-size:var(--grund);text-decoration:none;cursor:pointer;background:var(--skog);color:var(--mjölk);transition:background .2s}
+.knapp:hover{background:#363B35}
+.knapp.ljus{background:var(--mjölk);color:var(--bläck)} .knapp.ljus:hover{background:var(--dimma)}
+.knapp:disabled{opacity:.6;cursor:default}
+.länk{background:none;border:0;padding:.6rem 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+:focus-visible{outline:3px solid var(--bläck);outline-offset:3px}
+.mörk :focus-visible,.topp :focus-visible{outline-color:var(--mjölk)}
+.dold{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ås{width:100%;height:clamp(2.5rem,6vw,5.5rem);margin-bottom:-1px}
+
+/* himlen */
+.topp{position:relative;height:max(min(100svh,66rem),40rem,50vw);background:var(--himmel);color:var(--mjölk);overflow:hidden}
+.topp .landskap{position:absolute;inset:auto 0 -1px 0;width:100%;height:max(58%,38vw);object-fit:cover;object-position:60% 100%}
+.topp .ord{position:relative;z-index:1;padding-top:clamp(3.5rem,11vh,8rem)}
+.topp h1{font-size:clamp(3.4rem,1.6rem + 6.8vw,7.6rem);line-height:.95;letter-spacing:-.02em}
+.topp p{font-size:1.5rem;line-height:1.35;margin:1.2rem 0 1.6rem}
+.månar{position:absolute;right:clamp(-4rem,2vw,6rem);top:clamp(1rem,6vh,4rem);width:clamp(11rem,24vw,23rem);animation:uppgång 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes uppgång{from{transform:translateY(38vh)}}
+
+/* resan */
+.resa{background:var(--skog);color:var(--mjölk);padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(3rem,6vw,5rem)}
+.resa .hemligt{max-width:36rem;margin-top:1rem;font-size:1.1em;color:var(--dimma)}
+.resa .ingress{max-width:36rem;margin-top:1.2rem;font-size:1.1em}
+.faser{list-style:none;padding:0;margin-top:clamp(2.5rem,6vw,4.5rem);display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.faser svg{width:5.5rem;margin-bottom:1.3rem}
+.faser h3{font-size:1.5rem;margin-bottom:.5rem}
+.faser p{color:var(--lin)}
+
+/* formuläret */
+.fråga{padding:clamp(3rem,7vw,6rem) 0 clamp(3.5rem,8vw,6rem)}
+.fråga{display:grid;gap:clamp(3.5rem,8vw,6.5rem)}
+fieldset{border:0;padding:0;min-width:0}
+h2 label{display:inline;margin:0}
+.treord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.get{width:min(70%,13rem);margin-top:1.5rem}
+.signera{font-size:1.1em}
+.ordfält{background:var(--dimma)}
+.ordlista{list-style:none;padding:0;margin-top:2.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:2rem 2.5rem}
+.ordlista strong{display:block;font:400 clamp(1.7rem,1.3rem + 1.2vw,2.3rem)/1.15 var(--rubrik);overflow-wrap:anywhere} .ordlista span{display:block;margin-top:.3rem}
+.fråga .rad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(2rem,6vw,5rem);align-items:end}
+.sudden{width:min(100%,23rem);margin-top:2rem}
+label,.etikett{display:block;margin-bottom:.45rem}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:#FFFDF8;border:1.5px solid var(--mossa);border-radius:.8rem;padding:.85rem 1rem}
+textarea{min-height:17rem;resize:vertical;line-height:1.6}
+.fält+.fält{margin-top:1.4rem}
+.foton{background:var(--dimma)}
+.foton-inne{padding:clamp(2rem,5vw,4rem) 0 clamp(4rem,8vw,6.5rem)}
+.foton .rubrikrad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:end}
+.foton .rubrikrad p{max-width:34rem;margin:1rem 0 1.6rem}
+.foton .rubrikrad img{height:clamp(7rem,17vw,13rem);width:auto}
+.släpp{margin-top:0;background:var(--mjölk);border-radius:1.2rem;padding:clamp(1.2rem,3vw,2rem)}
+.släpp.över{background:#FFFDF8}
+.dragyta{display:none}
+@media(hover:hover) and (pointer:fine){
+  .dragyta{display:grid;place-items:center;text-align:center;min-height:9rem;margin-top:1.3rem;padding:1.2rem;border:2px dashed var(--mossa);border-radius:.8rem;font-size:1.35rem;transition:background .2s}
+  .rutnät:not(:empty)+.dragyta{min-height:5rem}
+  .över .dragyta{background:var(--mynta);border-style:solid}
+}
+.välj{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem}
+.dold:focus-visible+.knapp{outline:3px solid var(--bläck);outline-offset:3px}
+.rutnät{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.7rem}
+.rutnät:not(:empty){margin-top:1.3rem}
+.rutnät li{position:relative;aspect-ratio:1;border-radius:.6rem;overflow:hidden;background:var(--sand)}
+.rutnät img{width:100%;height:100%;object-fit:cover}
+.rutnät .klar::after{content:"Skickad";position:absolute;inset:auto 0 0;background:var(--skog);color:var(--mjölk);font-size:.95rem;text-align:center}
+.rutnät button{position:absolute;top:0;right:0;width:2.75rem;height:2.75rem;border:0;background:none;padding:.4rem;cursor:pointer}
+.rutnät button span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--mjölk);color:var(--bläck);font-size:1.25rem;line-height:1}
+.sänd{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem}
+.sänd .knapp{min-width:14rem}
+.fel{color:var(--fel);margin-top:.8rem} .fel:empty{display:none}
+.tack{padding:clamp(3.5rem,8vw,6rem) 0;background:var(--dimma)}
+.tack .bredd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center}
+.tack p{margin:1rem 0 1.6rem;max-width:32rem;font-size:1.25rem}
+
+/* natten */
+.natt{background:var(--himmel);color:var(--mjölk);overflow:hidden}
+.natt .scen{position:relative;height:clamp(17rem,38vw,31rem)}
+.natt .scen>svg{position:absolute;inset:auto 0 -1px;width:100%;height:46%}
+.natt .scen img{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);width:min(88%,46rem)}
+.natt .slut{background:var(--mossa);padding:.5rem 0 2.5rem;text-align:center}
+
+/* Elins sida */
+.bio{background:var(--skog);color:var(--mjölk);padding:clamp(3rem,7vw,5.5rem) 0 clamp(3.5rem,8vw,6rem)}
+.resa+.bio{padding-top:clamp(1rem,3vw,2rem)}
+.biotopp,.svarstopp{display:flex;align-items:end;justify-content:space-between;gap:1.5rem}
+.biotopp p{font-size:1.25rem;margin:.8rem 0 1.8rem} .biotopp img{width:clamp(8rem,20vw,15rem);margin-right:1.5rem;flex:none}
+.svarstopp h2{max-width:14em} .svarstopp img{width:clamp(8rem,20vw,14rem);flex:none}
+.bildspel{position:relative;background:#33382F;border-radius:1.2rem;overflow:hidden}
+.duk{position:relative;height:min(72svh,44rem)}
+.duk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s}
+.duk img.syns{opacity:1}
+.reglage{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;padding:.8rem 1.2rem}
+.reglage div{display:flex;flex-wrap:wrap;gap:.5rem} .reglage .knapp{min-height:2.75rem;padding:.4rem 1rem}
+.bildspel:fullscreen{border-radius:0;margin:0;display:flex;flex-direction:column} .bildspel:fullscreen .duk{flex:1;height:auto}
+.svaren{padding:clamp(3rem,7vw,6rem) 0 clamp(2rem,5vw,4rem)}
+.avslut h2{margin-bottom:.8rem} .avslut p{font-size:1.5rem}
+.svarslista{columns:20rem;column-gap:1.5rem;margin-top:2.5rem}
+.svarslista figure{break-inside:avoid;margin-bottom:1.5rem;padding:1.6rem;border-radius:1.2rem;background:var(--lin)}
+.svarslista figure:nth-child(3n+2){background:var(--dimma)} .svarslista figure:nth-child(3n){background:var(--sand)}
+.svarslista blockquote{white-space:pre-line;overflow-wrap:anywhere} .svarslista figcaption{font-family:var(--rubrik);font-size:1.35rem;margin-top:.9rem;overflow-wrap:anywhere}
+.tomt{max-width:34rem;font-size:1.25rem}
+.exempel{background:var(--sand);padding:.6rem 1.25rem;text-align:center}
+
+@media(max-width:760px){
+  .månar{top:auto;bottom:50%;right:-.5rem;width:11rem}
+  .topp .landskap{height:max(46%,38vw);object-position:65% 100%}
+  .faser{grid-template-columns:1fr;gap:2rem} .faser li{display:grid;grid-template-columns:4rem 1fr;gap:1.3rem;align-items:start} .faser svg{width:4rem;margin:0}
+  .fråga .rad,.tack .bredd{grid-template-columns:minmax(0,1fr)} .fråga .rad{align-items:start;gap:1.2rem} .treord{grid-template-columns:minmax(0,1fr)}
+  .sudden{width:15rem;margin:1.5rem 0 -1.2rem auto}
+  .foton .rubrikrad{grid-template-columns:minmax(0,1fr)} .foton .rubrikrad img{height:8.5rem;margin:0 0 0 auto}
+  .rutnät{grid-template-columns:repeat(3,1fr)} .sänd .knapp{width:100%}
+  .duk{height:58svh} .reglage{padding:.8rem} .reglage .knapp{font-size:1rem;padding:.4rem .7rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.månar{animation:none}.duk img{transition:none}}
